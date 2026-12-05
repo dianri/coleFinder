@@ -151,7 +151,6 @@ fun MapScreen(
     // 1. Estados de Ubicación y Permisos (Arriba para que estén disponibles)
     val locationPermissionsState = rememberMultiplePermissionsState(
         permissions = listOf(
-            Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
         )
     )
@@ -174,8 +173,7 @@ fun MapScreen(
 
     val focusOnCurrentLocationAndLoadNearby = remember(fusedLocationClient, viewModel, context) {
         {
-            if (ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
-                ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+            if (ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
                 
                 fusedLocationClient.lastLocation.addOnSuccessListener { lastLoc: Location? ->
                     if (lastLoc != null) {
@@ -183,7 +181,7 @@ fun MapScreen(
                     } else {
                         // Fallback: getCurrentLocation para casos donde lastLocation es null
                         try {
-                            fusedLocationClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
+                            fusedLocationClient.getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, null)
                                 .addOnSuccessListener { freshLoc: Location? ->
                                     if (freshLoc != null) {
                                         viewModel.updateUserLocation(LatLng(freshLoc.latitude, freshLoc.longitude))
