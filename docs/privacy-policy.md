@@ -1,6 +1,6 @@
 # Política de Privacidad de ColeFinder
 
-**Última actualización:** 6 de mayo de 2026
+**Última actualización:** 5 de diciembre de 2026
 
 ## 1. Introducción
 
@@ -10,12 +10,12 @@ ColeFinder es una aplicación Android desarrollada por Diego Ángel Fernández G
 
 ### 2.1 Datos de ubicación
 
-ColeFinder solicita acceso a la **ubicación del dispositivo** (latitud y longitud) para las siguientes funciones:
+ColeFinder solicita acceso a la **ubicación aproximada del dispositivo** (latitud y longitud con precisión reducida). La aplicación **no solicita ni utiliza la ubicación precisa (GPS)**. La ubicación se usa para las siguientes funciones:
 
 - Mostrar los centros educativos más cercanos a tu posición actual.
 - Permitir explorar colegios en cualquier punto del mapa mediante pulsación prolongada.
 
-Las coordenadas GPS se transmiten al servidor de base de datos (Supabase) exclusivamente para realizar la consulta de centros cercanos. **No se almacenan ni se asocian a ningún perfil de usuario.**
+Las coordenadas aproximadas se transmiten al servidor de base de datos (Supabase) exclusivamente para realizar la consulta de centros cercanos. **No se almacenan ni se asocian a ningún perfil de usuario.**
 
 ### 2.2 Preferencias de la aplicación
 
@@ -36,7 +36,7 @@ La aplicación **no requiere registro ni inicio de sesión**.
 
 | Dato | Finalidad | Se almacena en servidor |
 |------|-----------|------------------------|
-| Ubicación (lat/lon) | Buscar centros educativos cercanos | No |
+| Ubicación aproximada (lat/lon) | Buscar centros educativos cercanos | No |
 | Preferencias de UI | Recordar configuración local | No (solo en el dispositivo) |
 
 ## 5. Servicios de terceros
@@ -51,8 +51,7 @@ ColeFinder utiliza los siguientes servicios externos:
 
 | Permiso | Motivo |
 |---------|--------|
-| `ACCESS_FINE_LOCATION` | Obtener la ubicación precisa para buscar centros cercanos |
-| `ACCESS_COARSE_LOCATION` | Ubicación aproximada como alternativa |
+| `ACCESS_COARSE_LOCATION` | Obtener la ubicación aproximada para buscar centros cercanos |
 | `INTERNET` | Consultar la base de datos de centros y cargar el mapa |
 
 ## 7. Menores de edad
