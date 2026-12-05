@@ -6,6 +6,17 @@ Versionado: [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-05
+
+### Changed
+- Ubicación: la app solo solicita `ACCESS_COARSE_LOCATION` (ubicación aproximada);
+  se elimina `ACCESS_FINE_LOCATION` para cumplir la política de Google Play
+  *Minimum Scope Location*. `getCurrentLocation` usa `PRIORITY_BALANCED_POWER_ACCURACY`
+- Política de privacidad actualizada: solo ubicación aproximada
+
+### Fixed
+- Evitar solapamiento de banners Supabase y Play In-App Updates
+
 ## [1.1.2] - 2026-05-25
 
 ### Added
